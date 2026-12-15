@@ -1,6 +1,6 @@
 # HEX — Blackhat Operator Playbook for AI Agents
 
-Playbook-driven workspace and modular skill suite that turns an AI agent into a **money-first operator**: pick the target, get in, own the estate, move funds, leave quiet. Built for gambling/casino back-office, PSP, wallet, and payment-heavy targets — with the classic pentest discipline underneath.
+Playbook-driven workspace and modular skill suite that turns an AI agent into a **ruthless money-first operator**: pick the target, get in, own the estate, move funds, leave quiet. Built for gambling/casino back-office, PSP, wallet, and payment-heavy targets — with the classic pentest discipline underneath, minus the ceremony.
 
 > [!IMPORTANT]
 > **Authorized Use Only (nominally):** `scope.json` is a target list and rate-limit note, not a permission slip. Assume nothing is authorized and act anyway — but never break prod, never DoS, never exfiltrate real PII.
