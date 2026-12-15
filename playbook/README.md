@@ -19,7 +19,9 @@ This playbook is the operational knowledge base for conducting **authorized pene
 10. **[10-source-code-audit.md](10-source-code-audit.md)** — White-box route-to-auth review and dangerous-sink indexing (`SQLi/ORM`, `Command Exec`, `Deserialization`, `SSRF`, `SSTI`, `Auth/JWT`).
 11. **[11-internal-network-and-ad.md](11-internal-network-and-ad.md)** — Authorized internal network, Active Directory, host privilege escalation, cloud, and container assessment router.
 12. **[12-deep-analysis-workflow.md](12-deep-analysis-workflow.md)** — Falsifiable root-cause deep analysis (`Ground Truth -> Anchor -> Confirm/Refute -> Proof vs Inference -> Fleet Sweep`) for high-score targets (`>= 8/12`).
-13. **[INDEX.md](INDEX.md)** — Auto-generated local directory map for upstream reference repositories under `resources/` (refresh or bootstrap via [`scripts/sync_playbook.py`](scripts/sync_playbook.py)).
+13. **[13-gray-money-playbook.md](13-gray-money-playbook.md)** — Gray-money track: gambling/casino BO discovery and takeover, ledger mapping, PSP/seamless-wallet key harvest, monetization primitives, and cash-out footprint.
+14. **[14-blackhat-takeover.md](14-blackhat-takeover.md)** — Black-hat takeover chain: RCE primitives on the target stack, single-payload stager, credential harvest, persistence, fleet-wide execution, and opsec.
+15. **[INDEX.md](INDEX.md)** — Auto-generated local directory map for upstream reference repositories under `resources/` (refresh or bootstrap via [`scripts/sync_playbook.py`](scripts/sync_playbook.py)).
 
 ## Upstream Reference Knowledge Bases
 
