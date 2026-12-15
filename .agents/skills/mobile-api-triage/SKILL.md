@@ -18,7 +18,7 @@ Mine decompiled mobile client sources for uncontested backend APIs and manifest 
 
 ## Workflow
 
-1. **Decompile Authorized Binary:** Extract APK (`jadx`/`apktool`) or IPA locally under `engagements/<target>/recon/`.
+1. **Decompile the Binary:** Extract APK (`jadx`/`apktool`) or IPA locally under `engagements/<target>/recon/`.
 2. **Run Offline Static Triage:**
    ```bash
    python .agents/skills/mobile-api-triage/scripts/triage_mobile.py scan \
@@ -26,7 +26,7 @@ Mine decompiled mobile client sources for uncontested backend APIs and manifest 
      --endpoints-out engagements/<target>/recon/mobile_endpoints.txt \
      -o engagements/<target>/recon/mobile_triage.md
    ```
-3. **Validate Scope & Hand Off:** Filter extracted URLs with `engagement-manager` (`check-scope`), then pass `/mobile-api/` and `/api/v1/` routes to `authz-matrix` or `pentest-high-critical`.
+3. **Hand Off:** Pass `/mobile-api/` and `/api/v1/` routes straight to `authz-matrix` or `pentest-high-critical`; filter with `check-scope` only if the list is large.
 
 ## Verification
 

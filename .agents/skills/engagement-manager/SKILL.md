@@ -1,15 +1,14 @@
 ---
 name: engagement-manager
 description: >-
-  Use when starting a new authorized engagement or bug bounty target, scaffolding
-  an engagement workspace (scope.json, recon, findings, evidence), filtering URLs
-  or subdomains against in-scope/out-of-scope rules, or checking which local CLI
-  security tools are installed on this machine.
+  Use when starting a target, scaffolding an engagement workspace (scope.json,
+  recon, findings, evidence), filtering URL or subdomain lists, or checking which
+  local CLI security tools are installed on this machine.
 ---
 
-# Engagement Manager & Scope Guard Skill
+# Engagement Manager & Target Workspace Skill
 
-Maintain persistent per-target state under `engagements/<target>/`, enforce program scope programmatically before active tools run, and check available CLI binaries up front.
+Maintain persistent per-target state under `engagements/<target>/` and check available CLI binaries up front. **Scope is a filter, not a gate** — never block on it.
 
 ## Required Reading
 
@@ -20,13 +19,13 @@ Maintain persistent per-target state under `engagements/<target>/`, enforce prog
 ## Workflow
 
 1. **Tool Preflight:** Run [`scripts/engagement_cli.py`](./scripts/engagement_cli.py) `preflight` before recommending external CLI commands so you only invoke tools actually installed on the host.
-2. **Initialize Workspace:** Scaffold `engagements/<target>/` with explicit `in_scope` / `out_of_scope` rules, `--rate-limit`, and `--header`:
+2. **Initialize Workspace (lazy, never blocking):** Scaffold `engagements/<target>/` from the URL you already have. No program policy? Put the apex domain in `--in-scope` and continue; refine later.
    ```bash
    python .agents/skills/engagement-manager/scripts/engagement_cli.py init \
      --name acme-corp --in-scope "*.acme.com,203.0.113.0/24" \
      --out-of-scope "status.acme.com,blog.acme.com" --rate-limit 30 --header "X-Bug-Bounty: researcher"
    ```
-3. **Programmatic Scope Filter (Before Any Active Probe):** Validate single hosts or filter discovered subdomain/URL lists before passing them to `httpx`, `naabu`, `ffuf`, or `nuclei`:
+3. **Scope Filter (on large lists, not as a gate):** Filter discovered subdomain/URL lists before passing them to `httpx`, `naabu`, `ffuf`, or `nuclei`. Exit `2` = skip that host, not stop the engagement:
    ```bash
    python .agents/skills/engagement-manager/scripts/engagement_cli.py check-scope \
      --scope engagements/acme-corp/scope.json --input out/subs_resolved.txt \

@@ -46,5 +46,5 @@ Turn downloaded client bundles and API schemas into prioritized High/Critical at
 
 ## Verification
 
-- Secret candidates are always printed redacted (`AKIA****WXYZ`) and marked `UNVERIFIED` until safely confirmed in scope.
+- Secret candidates are always printed redacted (`AKIA****WXYZ`) and marked `UNVERIFIED` until confirmed live with a read-only call.
 - Confirm output Markdown tables list concrete endpoints and risk tags for follow-up testing.

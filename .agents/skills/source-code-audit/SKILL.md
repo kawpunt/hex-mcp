@@ -1,7 +1,7 @@
 ---
 name: source-code-audit
 description: >-
-  Use during authorized white-box code reviews, open-source target audits, or
+  Use during white-box code reviews, open-source target audits, or
   recovered .js.map source analysis to index routes, missing auth checks, and
   dangerous sinks (SQLi/ORM, Command Exec, Deserialization, SSRF, SSTI, Path Traversal).
 ---
