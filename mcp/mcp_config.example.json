@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hex-pentest": {
+      "command": "python3",
+      "args": ["/path/to/hex-mcp/mcp/hex_mcp.py"],
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}

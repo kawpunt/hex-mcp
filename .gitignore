@@ -1,0 +1,16 @@
+# Upstream cloned documentation repos (restored via: python playbook/scripts/sync_playbook.py --bootstrap)
+playbook/resources/
+
+# Local engagement data, scratch logs, and notes
+engagements/
+paybook/
+paybook.zip
+somke log/
+TO DO.txt
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
