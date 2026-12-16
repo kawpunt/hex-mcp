@@ -1,6 +1,6 @@
 # 08 — Agent Execution Discipline (Anti-Grind & Anti-Repeat Ops)
 
-Lab benchmarks show that the biggest bottleneck in AI-driven assessments is rarely missing vulnerability knowledge—it is **serial waiting, repeated commands, dead-surface grinding, TTY/CLI hangs, and unthrottled 429 retries**. Follow these guardrails on every engagement. The hard caps in §0 override everything else.
+Lab benchmarks show that the biggest bottleneck in AI-driven assessments is rarely missing vulnerability knowledge—it is **serial waiting, repeated commands, dead-surface grinding, TTY/CLI hangs, and unthrottled 429 retries**. Follow these guardrails on every engagement. The hard caps in §0 override everything else. Run the working loop (LOOK → PICK → HIT → JUDGE → ESCALATE/PIVOT) from [AGENTS.md](../AGENTS.md) §0 on every turn.
 
 ---
 
