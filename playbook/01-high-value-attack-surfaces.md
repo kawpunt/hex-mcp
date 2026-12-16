@@ -50,6 +50,18 @@ Most automated scanners and casual hunters swarm the primary marketing domain (`
 
 ---
 
+## Entry-Ease Score
+
+Score how easy it is to **get in** before scoring impact. Test highest first; a hard 10/12 loses to an easy 6/12.
+
+| Signal | 0 | 2 | 4 |
+| :--- | :--- | :--- | :--- |
+| Admin/BO surface | none | login only | documented API, Swagger/actuator exposed |
+| Auth strength | 2FA + WAF + lockout | password only | default/seeded creds, no 2FA |
+| Framework age | current | 1–2 minors behind | known CVE in banner/asset fingerprint |
+| Credential surface | none leaked | email/brand clue | `.env`/`.git`/JS leak, reused DB creds |
+| Reachability | CDN-only | rate-limited | direct origin IP, non-standard port |
+
 ## Target Scoring Rubric (Prioritize Before Testing)
 
 Score every discovered live asset from `0` to `12` to decide where to invest manual testing time:

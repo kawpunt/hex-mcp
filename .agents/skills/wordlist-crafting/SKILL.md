@@ -17,7 +17,7 @@ Generate compact, high-signal, target-tailored wordlists using local recon data 
 
 ## Workflow
 
-1. **Rate Limits & Lockout Policy:** No scope confirmation needed. Note request-rate caps (`ffuf -rate`) and account-lockout / MFA rules before generating or running any wordlist.
+1. **Rate Limits & Lockout Policy:** No scope confirmation needed. Note request-rate caps (`ffuf -rate`) and account-lockout / MFA rules before generating or running any wordlist. Hard caps: `<= 10` login pairs per panel, `<= 200` password candidates, `<= 1,000` paths (`200` for admin/BO). Fuzzing is last resort, not first move.
 2. **Gather Target Context:** Collect fingerprinted tech stack (`php`, `java`, `node`, `python`, `dotnet`, `go`), brand/product nouns, API versions (`/api/v1/`, `/api/v2/`), local recon artifacts (`out/urls_all.txt`, `out/js/`), and observed password-complexity rules.
 3. **Craft Targeted Wordlist Offline:** Run [`scripts/craft_wordlist.py`](./scripts/craft_wordlist.py) with the matching subcommand:
    - `ffuf-paths` — target keywords + stack extensions + API versions + backup suffixes

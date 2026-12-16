@@ -1,14 +1,21 @@
 # 08 — Agent Execution Discipline (Anti-Grind & Anti-Repeat Ops)
 
-Lab benchmarks show that the biggest bottleneck in AI-driven assessments is rarely missing vulnerability knowledge—it is **serial waiting, repeated commands, dead-surface grinding, TTY/CLI hangs, and unthrottled 429 retries**. Follow these 6 operational guardrails on every authorized engagement.
+Lab benchmarks show that the biggest bottleneck in AI-driven assessments is rarely missing vulnerability knowledge—it is **serial waiting, repeated commands, dead-surface grinding, TTY/CLI hangs, and unthrottled 429 retries**. Follow these guardrails on every engagement. The hard caps in §0 override everything else.
 
 ---
+
+## 0. No Brute Force
+
+- **Login:** `<= 10` credential pairs per panel per run, then drop the panel. Never rockyou, never a list over `200`. CAPTCHA / lockout / 2FA → stop guessing that panel.
+- **Fuzz:** `<= 1,000` words first pass (`200` on admin/BO), stop at `100` consecutive 404s or `0` hits.
+- **Order:** default or leaked creds → unauth API/misconfig → known CVE → auth bypass → injection → fuzz last.
+- **Pivot:** `3` failed primitives or `15` minutes without a signal → `DEAD_SURFACE`, switch target.
 
 ## 1. Stop-Loss & Pivot Budget (Anti-Grind Gate)
 
 Do not burn hundreds of tool calls on empty surfaces or dead candidate pools:
 
-- **Per-Hypothesis Budget:** Cap each hypothesis or surface track at **`25–30` active tool calls or `10` minutes** without a new confirmed signal (status/length diff, new live endpoint, leaked asset, tech/auth clue). If the budget expires with no signal, record `DEAD_SURFACE` in `mission.md` and pivot immediately.
+- **Per-Target Budget:** `3` failed primitives or **`15` minutes** without a new confirmed signal (status/length diff, new live endpoint, leaked asset, tech/auth clue) → record `DEAD_SURFACE` in `mission.md` and switch target. Fuzzing is never the first primitive — see [§0](#0-no-brute-force).
 - **Diminishing-Returns Kill Switch:** If **`10–15` consecutive probes/candidates** from a pool return `0%` valid hits (`404`, expired, or invalid), stop querying that pool immediately rather than sweeping hundreds more.
 - **Tiered Wordlist Discipline:** Always start with compact, target-tailored wordlists (`200–1,000` entries crafted via [05-custom-wordlist-crafting.md](05-custom-wordlist-crafting.md)) instead of firing `3,000+` generic brute-force requests blindly. Escalate wordlist size only after observing a live signal.
 

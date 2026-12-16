@@ -17,7 +17,7 @@ Replace noisy stock templates with surgical custom YAML checks for newly fingerp
 
 ## Workflow
 
-1. **Preflight:** Confirm `nuclei` is installed via `preflight`; filter target URLs through `check-scope` only when the list is large.
+1. **Preflight:** Confirm `nuclei` is installed via `preflight`; filter target URLs through `check-scope` only when the list is large. Try public CVE templates (`nuclei -t cves/` or the version-matched template) before writing a custom one.
 2. **Author Strict Matchers:** Require `matchers-condition: and` combining HTTP status code + `Content-Type` header + multiple unique body tokens so SPA catch-all `200 OK` pages never trigger false positives.
 3. **Keep Probes Read-Only:** Use `GET` / `HEAD` or benign non-destructive checks inside wide-scope templates.
 4. **Dry-Run & Rate-Limit:** Test on one known host with `-debug` first, then run with explicit `-rl`, `-c`, and program header `-H`:
